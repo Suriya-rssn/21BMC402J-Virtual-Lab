@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>21BMC402J Virtual Lab | SRM Institute of Science and Technology</title>
+<style>
+:root {
+  --bg: #100e19; --panel: #1b1727; --panel2: #241d33; --line: #3b304b;
+  --text: #f7f2ff; --muted: #b7abc9; --coral: #ff806f; --lav: #b99cff;
+  --gold: #f4c76b; --mint: #8de0c3; --danger: #ff647c; --blue: #60a5fa;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: radial-gradient(circle at 80% 0%, #35223c 0, transparent 32%), var(--bg);
+  color: var(--text); font: 15px/1.6 Inter, system-ui, Segoe UI, sans-serif;
+}
+header.topbar {
+  position: sticky; top: 0; z-index: 30; background: #100e19f2;
+  backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+}
+.nav {
+  max-width: 1260px; margin: auto; padding: 12px 20px; display: flex;
+  align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.brand { font-weight: 850; letter-spacing: .2px; cursor: pointer; font-size: 16px; }
+.brand span { color: var(--coral); }
+nav { display: flex; gap: 6px; flex-wrap: wrap; }
+nav button {
+  background: none; border: none; color: var(--muted); cursor: pointer;
+  padding: 7px 11px; border-radius: 9px; font-size: 13px; font-family: inherit; font-weight: 600;
+}
+nav button:hover, nav button.active { color: white; background: #ffffff16; }
+
+/* Student Identity Strip */
+.student-bar {
+  background: #171324; border-bottom: 1px solid var(--line); padding: 10px 20px;
+}
+.student-bar-inner {
+  max-width: 1260px; margin: auto; display: flex; align-items: center;
+  justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.student-inputs { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.student-inputs input {
+  background: #100e19; border: 1px solid var(--line); color: var(--text);
+  padding: 7px 12px; border-radius: 8px; font-size: 13px; min-width: 210px;
+}
+.student-inputs input:focus { outline: none; border-color: var(--gold); }
+.student-tag { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+
+main { max-width: 1260px; margin: auto; padding: 26px 20px 80px; }
+.tab-content { display: none; animation: fadeIn 0.25s ease-in-out; }
+.tab-content.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Sub-navigation pills inside each experiment */
+.subnav {
+  display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 24px;
+  padding: 8px; background: #181424; border: 1px solid var(--line); border-radius: 12px;
+}
+.subnav a {
+  color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600;
+  padding: 6px 12px; border-radius: 8px; transition: .15s;
+}
+.subnav a:hover { background: #ffffff12; color: white; }
+
+/* Hero & Cards */
+.hero { text-align: center; padding: 34px 10px 26px; }
+.hero h1 { font-size: clamp(30px, 4.5vw, 48px); line-height: 1.12; margin: 10px 0; letter-spacing: -1px; }
+.hero h1 em { font-style: normal; color: var(--coral); }
+.eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 1.8px; font-size: 11px; font-weight: 800; }
+.lead { color: var(--muted); font-size: 16px; max-width: 780px; margin: 0 auto; }
+.uni-banner {
+  background: linear-gradient(145deg, #221b31, #171322); border: 1px solid var(--line);
+  border-radius: 16px; padding: 18px 22px; max-width: 820px; margin: 22px auto 0; text-align: center;
+}
+.uni-banner h2 { margin: 0; font-size: 20px; color: white; }
+.uni-banner p { margin: 4px 0; color: var(--muted); font-size: 14px; }
+.uni-banner .course { color: var(--gold); font-weight: 700; font-size: 15px; margin-top: 6px; }
+
+.section-head { margin: 36px 0 16px; border-bottom: 1px solid var(--line); padding-bottom: 8px; scroll-margin-top: 120px; }
+.section-head h2 { font-size: 22px; margin: 0; color: var(--lav); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
+.card { background: linear-gradient(145deg, #211b2d, #191624); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.card h3 { margin: 0 0 10px; color: var(--gold); font-size: 17px; }
+.card p, .card li { color: var(--muted); font-size: 14px; }
+.formula {
+  font-size: 14px; color: var(--mint); font-weight: 700; padding: 8px 12px;
+  background: #8de0c315; border: 1px solid #8de0c335; border-radius: 8px; margin: 8px 0; display: inline-block;
+}
+
+/* Buttons */
+.btn { border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; background: var(--coral); color: #100e19; transition: .2s; font-size: 13px; }
+.btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.secondary { background: #ffffff12; color: var(--text); border: 1px solid var(--line); }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn.mint { background: var(--mint); color: #100e19; }
+.btn.gold { background: var(--gold); color: #100e19; }
+.btn.blue { background: var(--blue); color: #100e19; }
+
+/* Simulator Layouts */
+.labgrid { display: grid; grid-template-columns: 330px 1fr; gap: 16px; margin-top: 16px; }
+.controls { display: flex; flex-direction: column; gap: 11px; }
+.control-group { background: #ffffff06; padding: 11px; border-radius: 10px; border: 1px solid var(--line); }
+.control-group label { display: flex; justify-content: space-between; font-size: 13px; color: #e8def4; margin-bottom: 6px; }
+.control-group output { color: var(--gold); font-weight: 700; }
+input[type=range] { width: 100%; accent-color: var(--coral); }
+select { width: 100%; padding: 8px; border-radius: 7px; background: #171321; border: 1px solid var(--line); color: white; font-size: 13px; }
+.monitor-screen { background: #0b0b13; border: 1px solid #41364e; border-radius: 16px; padding: 16px; position: relative; }
+canvas { width: 100%; height: 190px; display: block; background: #050508; border-radius: 8px; border: 1px solid #3b304b; margin-top: 10px; }
+.metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.metric-box { background: #ffffff08; border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
+.metric-box small { color: var(--muted); display: block; font-size: 11px; }
+.metric-box strong { font-size: 19px; color: var(--gold); display: block; margin: 3px 0; }
+.status-badge { position: absolute; top: 16px; right: 16px; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #3b304b; color: white; }
+
+/* Procedure Checklists */
+.procedure-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.step { display: flex; gap: 10px; align-items: flex-start; padding: 11px; background: #ffffff06; border: 1px solid var(--line); border-radius: 10px; }
+.step input { accent-color: var(--mint); width: 18px; height: 18px; margin-top: 2px; cursor: pointer; }
+.step label { font-size: 13.5px; color: var(--muted); cursor: pointer; }
+.step label b { color: white; display: block; margin-bottom: 2px; }
+
+/* Quizzes (Pre-Lab & Post-Lab) */
+.quiz-box { background: #191525; border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 14px; }
+.quiz-q { padding: 12px 0; border-bottom: 1px solid #2d243b; }
+.quiz-q:last-of-type { border-bottom: none; }
+.quiz-q p { margin: 0 0 8px; font-weight: 600; color: #f3ecff; font-size: 14px; }
+.quiz-q label { display: block; padding: 4px 8px; color: var(--muted); font-size: 13.5px; cursor: pointer; border-radius: 6px; }
+.quiz-q label:hover { background: #ffffff08; color: white; }
+.quiz-q input { accent-color: var(--coral); margin-right: 8px; }
+.quiz-result { margin-top: 12px; font-weight: 700; color: var(--mint); font-size: 14px; }
+
+/* Observations & Report Trigger */
+textarea.obs-input {
+  width: 100%; min-height: 80px; background: #120f1c; border: 1px solid var(--line);
+  border-radius: 10px; color: var(--text); padding: 12px; font-family: inherit; font-size: 14px; margin-top: 8px;
+}
+.report-cta {
+  margin-top: 26px; padding: 22px; border-radius: 16px;
+  background: linear-gradient(135deg, #281d38, #191626); border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+
+/* Data Table in Experiment */
+table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+table.sim-table th, table.sim-table td { padding: 10px; border: 1px solid var(--line); text-align: left; }
+table.sim-table th { background: #261f36; color: var(--gold); }
+
+/* ================= REPORT MODAL (SRM FORMAT) ================= */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(5, 4, 10, 0.85);
+  z-index: 100; overflow-y: auto; padding: 24px 12px;
+}
+.modal-overlay.open { display: block; }
+.modal-actions {
+  max-width: 820px; margin: 0 auto 12px; display: flex; justify-content: flex-end; gap: 10px;
+}
+.report-sheet {
+  max-width: 820px; margin: 0 auto; background: #ffffff; color: #111827;
+  padding: 36px 42px; border-radius: 6px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; line-height: 1.45;
+}
+.rep-header { border-bottom: 2px solid #1e3a8a; padding-bottom: 10px; margin-bottom: 14px; }
+.rep-header h1 { margin: 0; font-size: 20px; color: #0f172a; font-weight: 800; }
+.rep-header .dept { font-size: 13px; color: #334155; font-weight: 600; margin-top: 2px; }
+.rep-header .course { font-size: 14px; color: #1e3a8a; font-weight: 700; margin-top: 4px; }
+.rep-header .prog { font-size: 12.5px; color: #475569; margin-top: 2px; }
+.rep-header .dev { font-size: 12.5px; color: #334155; font-style: italic; margin-top: 2px; }
+
+.rep-exp-title { font-size: 16.5px; font-weight: 800; color: #0f172a; margin: 12px 0 4px; }
+.rep-meta { font-size: 12.5px; color: #1f2937; margin-bottom: 4px; }
+.rep-bar {
+  background: #1d63b8; color: #ffffff; font-weight: 700; font-size: 12.5px;
+  padding: 5px 10px; margin-top: 12px; letter-spacing: .2px;
+}
+.rep-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 12.5px; }
+.rep-table td, .rep-table th { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: left; }
+.rep-table th { background: #1e293b; color: #ffffff; font-weight: 700; }
+.rep-table tr:nth-child(even) td { background: #f8fafc; }
+.rep-obs-box { border: 1px solid #cbd5e1; padding: 8px 10px; background: #f8fafc; min-height: 36px; font-size: 12.5px; }
+
+@media print {
+  body * { visibility: hidden; }
+  .modal-overlay, .report-sheet, .report-sheet * { visibility: visible; }
+  .modal-overlay { position: absolute; inset: 0; background: #fff; padding: 0; }
+  .modal-actions { display: none !important; }
+  .report-sheet { box-shadow: none; max-width: 100%; width: 100%; padding: 14mm 16mm; border-radius: 0; }
+  .rep-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #1d63b8 !important; color: #fff !important; }
+  .rep-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #1e293b !important; color: #fff !important; }
+}
+
+@media(max-width: 820px) {
+  .labgrid, .procedure-list, .metrics-row { grid-template-columns: 1fr; }
+  .metrics-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="nav">
+    <div class="brand" onclick="switchTab('home')">SRM <span>BIOLAB</span> · 21BMC402J</div>
+    <nav id="mainNav">
+      <button class="tab-btn active" onclick="switchTab('home')">Home</button>
+      <button class="tab-btn" onclick="switchTab('exp1')">1. Ventilator</button>
+      <button class="tab-btn" onclick="switchTab('exp2')">2. Tonometry</button>
+      <button class="tab-btn" onclick="switchTab('exp3')">3. Defibrillator</button>
+      <button class="tab-btn" onclick="switchTab('exp4')">4. NCV Study</button>
+      <button class="tab-btn" onclick="switchTab('exp5')">5. Pacemaker</button>
+    </nav>
+  </div>
+</header>
+
+<div class="student-bar">
+  <div class="student-bar-inner">
+    <span class="student-tag">Student Session Details (Required for Lab Report):</span>
+    <div class="student-inputs">
+      <input type="text" id="stuName" placeholder="Enter Student Full Name">
+      <input type="text" id="stuReg" placeholder="Enter Register Number (e.g. RA2311013010036)">
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- ==================== HOME TAB ==================== -->
+  <div id="home" class="tab-content active">
+    <div class="hero">
+      <div class="eyebrow">Virtual Biomedical Instrumentation Portal</div>
+      <h1>Biomedical Equipments for <em>Clinical Applications</em></h1>
+      <p class="lead">Interactive virtual laboratory featuring pre-lab assessment, real-time physiological simulators, post-lab evaluation, and automated rubric-based PDF report generation.</p>
+
+      <div class="uni-banner">
+        <h2>SRM Institute of Science and Technology</h2>
+        <p>Department of Biomedical Engineering – Kattankulathur 603203</p>
+        <div class="course">21BMC402J - BIOMEDICAL EQUIPMENTS FOR CLINICAL APPLICATIONS</div>
+        <p>Programme: B.Tech. Biomedical Engineering (IV Year) - Semester VII</p>
+        <p style="color:var(--mint); font-weight:600; margin-top:6px;">Developed by: Dr. Lakshmi Prabha P, Assistant Professor</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card" style="cursor:pointer" onclick="switchTab('exp1')">
+        <h3>Experiment 1: Study of Ventilators</h3>
+        <p>Simulate positive-pressure ventilation modes (CMV, SIMV, Assist/Control), adjust tidal volume, rate, and PEEP, and verify minute ventilation.</p>
+        <button class="btn secondary" style="width:100%; margin-top:12px;">Open Experiment 1 →</button>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="switchTab('exp2')">
+        <h3>Experiment 2: Tonometry & Pulse Analysis</h3>
+        <p>Record carotid arterial pulse waveforms using applanation tonometry principles, identify the dicrotic notch, and analyze amplitude under rest and exercise.</p>
+        <button class="btn secondary" style="width:100%; margin-top:12px;">Open Experiment 2 →</button>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="switchTab('exp3')">
+        <h3>Experiment 3: Working of Defibrillator</h3>
+        <p>Simulate high-voltage capacitor charging and discharge across 50 Ω thoracic impedance to convert V-Fib and A-Fib into normal sinus rhythm.</p>
+        <button class="btn secondary" style="width:100%; margin-top:12px;">Open Experiment 3 →</button>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="switchTab('exp4')">
+        <h3>Experiment 4: Nerve Conduction Velocity</h3>
+        <p>Stimulate the median nerve at the wrist (S1) and elbow (S2), measure CMAP onset latencies, and calculate Motor Nerve Conduction Velocity (m/s).</p>
+        <button class="btn secondary" style="width:100%; margin-top:12px;">Open Experiment 4 →</button>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="switchTab('exp5')">
+        <h3>Experiment 5: Cardiac Pacemaker</h3>
+        <p>Analyze demand (VVI) and fixed-rate (VOO) pacing modes, configure pulse width, amplitude, and escape rate, and observe rhythm capture in bradycardia/AV block.</p>
+        <button class="btn secondary" style="width:100%; margin-top:12px;">Open Experiment 5 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXPERIMENT 1: VENTILATOR ==================== -->
+  <div id="exp1" class="tab-content">
+    <div class="eyebrow">Experiment 1 · Respiratory Support Systems</div>
+    <h1 style="margin:4px 0; font-size:30px;">Study of Ventilators</h1>
+    <p style="color:var(--muted); margin-top:4px;"><b>Aim:</b> To study the working of a mechanical ventilator, its controls, operating modes, and ventilation parameters using a test lung.</p>
+    <div class="subnav">
+      <a href="#e1-theory">1. Theory</a>
+      <a href="#e1-prelab">2. Pre-Lab Quiz</a>
+      <a href="#e1-proc">3. Procedure</a>
+      <a href="#e1-sim">4. Virtual Experiment</a>
+      <a href="#e1-postlab">5. Post-Lab Quiz</a>
+      <a href="#e1-report">6. Result & Report</a>
+    </div>
+
+    <div class="section-head" id="e1-theory"><h2>1. Introduction & Theory</h2></div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Mechanics of Respiration & Positive-Pressure Ventilation</h3>
+        <p>Natural inspiration occurs when contraction of the diaphragm and external intercostal muscles creates negative pleural pressure, drawing air into the alveoli. In respiratory failure, positive-pressure ventilators apply pressure greater than atmospheric to the airway during inspiration (with the exhalation valve closed) and open the exhalation valve for passive expiration.</p>
+      </div>
+      <div class="card">
+        <h3>Ventilation Formulae & Operating Modes</h3>
+        <div class="formula">Tidal Volume (VT) = Flow Rate (L/s) × Inspiratory Time (s)</div>
+        <div class="formula">Minute Volume (VE) = VT × f &nbsp;|&nbsp; Alveolar Volume = VT − VD</div>
+        <p><b>CMV:</b> Machine controls rate and VT independent of patient effort.<br>
+        <b>Assist/Control:</b> Patient effort triggers full breaths; timer backs up at preset rate.<br>
+        <b>SIMV:</b> Mandatory breaths synchronized with patient effort; spontaneous breaths allowed in between.</p>
+      </div>
+    </div>
+
+    <div class="section-head" id="e1-prelab"><h2>2. Pre-Lab Assessment (5 MCQs)</h2></div>
+    <div class="quiz-box" id="prelab-exp1"></div>
+
+    <div class="section-head" id="e1-proc"><h2>3. Standard Operating Procedure</h2></div>
+    <div class="procedure-list" id="proc-exp1">
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp1')"><label><b>1. Equipment Inspection</b>Check ventilator unit, power cord, tubing, and compressed O₂/air supply (3.5 bar nominal).</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp1')"><label><b>2. Circuit Assembly</b>Connect inspiratory and expiratory limbs to the ventilator ports and attach the test lung at the Y-piece.</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp1')"><label><b>3. Parameter Configuration</b>Select ventilation mode (CMV, SIMV, or Assist/Control) and configure Rate, VT, PEEP, and FiO₂.</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp1')"><label><b>4. Telemetry Verification</b>Run ventilation, observe airway pressure waveform, and verify VE = VT × f.</label></div>
+    </div>
+
+    <div class="section-head" id="e1-sim"><h2>4. Virtual Experiment — Ventilator Simulator</h2></div>
+    <div class="labgrid">
+      <div class="controls card">
+        <h3>Ventilator Controls</h3>
+        <div class="control-group">
+          <label>Ventilation Mode</label>
+          <select id="v_mode"><option value="CMV">CMV (Controlled Mandatory)</option><option value="SIMV">SIMV (Synchronized IMV)</option><option value="Assist/Control">Assist/Control (A/C)</option></select>
+        </div>
+        <div class="control-group">
+          <label>Respiratory Rate f (bpm) <output id="v_rateOut">12</output></label>
+          <input type="range" id="v_rate" min="5" max="30" value="12">
+        </div>
+        <div class="control-group">
+          <label>Tidal Volume VT (mL) <output id="v_vtOut">500</output></label>
+          <input type="range" id="v_vt" min="200" max="800" step="10" value="500">
+        </div>
+        <div class="control-group">
+          <label>PEEP (cmH₂O) <output id="v_peepOut">5</output></label>
+          <input type="range" id="v_peep" min="0" max="20" value="5">
+        </div>
+        <div class="control-group">
+          <label>FiO₂ (%) <output id="v_fio2Out">40</output></label>
+          <input type="range" id="v_fio2" min="21" max="100" value="40">
+        </div>
+        <button class="btn mint" id="v_startBtn">▶ Start Ventilation</button>
+        <button class="btn secondary" id="v_stopBtn">■ Standby & Capture Reading</button>
+      </div>
+      <div class="monitor-screen">
+        <div class="status-badge" id="v_status">STANDBY</div>
+        <h3 style="margin:0; color:white;">Live Airway Pressure Telemetry (cmH₂O)</h3>
+        <canvas id="v_canvas"></canvas>
+        <div class="metrics-row">
+          <div class="metric-box"><small>Minute Volume (VE)</small><strong id="v_veMetric">6.0</strong><span>L/min</span></div>
+          <div class="metric-box"><small>Peak Pressure (PIP)</small><strong id="v_pipMetric">22.5</strong><span>cmH₂O</span></div>
+          <div class="metric-box"><small>FiO₂ Setting</small><strong id="v_fiMetric">40%</strong><span>O₂</span></div>
+          <div class="metric-box"><small>Delivered VT</small><strong id="v_delMetric">500</strong><span>mL</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" id="e1-postlab"><h2>5. Post-Lab Assessment (5 MCQs)</h2></div>
+    <div class="quiz-box" id="postlab-exp1"></div>
+
+    <div class="section-head" id="e1-report"><h2>6. Student Observations & Report Generation</h2></div>
+    <div class="card">
+      <label for="obs-exp1" style="font-weight:700; color:var(--gold);">Student Observations / Inference:</label>
+      <textarea class="obs-input" id="obs-exp1" placeholder="Enter your observation on how changing VT, Rate, or PEEP affects Minute Volume and Peak Airway Pressure..."></textarea>
+      <div class="report-cta">
+        <div>
+          <strong style="color:white; font-size:16px;">Ready to Generate Lab Report?</strong>
+          <p style="margin:4px 0 0; color:var(--muted); font-size:13px;">Compiles your parameters, simulation calculations, quiz scores, and weighted rubric into an SRM PDF report.</p>
+        </div>
+        <button class="btn gold" onclick="generateReport('exp1')">📄 Generate Experiment 1 Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXPERIMENT 2: TONOMETRY ==================== -->
+  <div id="exp2" class="tab-content">
+    <div class="eyebrow">Experiment 2 · Non-Invasive Hemodynamic Monitoring</div>
+    <h1 style="margin:4px 0; font-size:30px;">Tonometry and Analysis of Arterial Pulse Waveform</h1>
+    <p style="color:var(--muted); margin-top:4px;"><b>Aim:</b> To study the principle of applanation tonometry and record the carotid arterial pulse waveform using BIOPAC data acquisition system and AcqKnowledge software.</p>
+    <div class="subnav">
+      <a href="#e2-theory">1. Theory</a>
+      <a href="#e2-prelab">2. Pre-Lab Quiz</a>
+      <a href="#e2-proc">3. Procedure</a>
+      <a href="#e2-sim">4. Virtual Experiment</a>
+      <a href="#e2-postlab">5. Post-Lab Quiz</a>
+      <a href="#e2-report">6. Result & Report</a>
+    </div>
+
+    <div class="section-head" id="e2-theory"><h2>1. Introduction & Theory</h2></div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Principle of Applanation Tonometry</h3>
+        <p>Tonometry measures internal pressure by sensing the external force required to flatten (applanate) a curved biological surface. When a sensitive pressure transducer is held gently over a superficial artery such as the carotid artery, circumferential wall tension is neutralized across the flattened segment, transmitting pulsatile blood pressure variations directly to the sensor.</p>
+      </div>
+      <div class="card">
+        <h3>Arterial Pulse Waveform Morphology</h3>
+        <p>Each cardiac cycle produces three distinct features:<br>
+        1. <b>Rapid Systolic Upstroke:</b> Left ventricular ejection into the aorta.<br>
+        2. <b>Dicrotic Notch (Incisura):</b> Transient dip caused by abrupt closure of the aortic valve.<br>
+        3. <b>Diastolic Downstroke:</b> Gradual pressure decay during ventricular diastole and peripheral runoff.</p>
+      </div>
+    </div>
+
+    <div class="section-head" id="e2-prelab"><h2>2. Pre-Lab Assessment (5 MCQs)</h2></div>
+    <div class="quiz-box" id="prelab-exp2"></div>
+
+    <div class="section-head" id="e2-proc"><h2>3. Standard Operating Procedure</h2></div>
+    <div class="procedure-list" id="proc-exp2">
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp2')"><label><b>1. Hardware Interfacing</b>Connect the tonometric pressure transducer to the BIOPAC DA100C data acquisition module.</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp2')"><label><b>2. Channel Calibration</b>Launch AcqKnowledge software, configure the analog pressure channel, and set gain.</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp2')"><label><b>3. Sensor Placement</b>Seat the subject comfortably and place the transducer gently over the palpable carotid pulse.</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp2')"><label><b>4. Signal Acquisition</b>Record the pulse trace and measure Heart Rate, Systolic Peak (V), and Dicrotic Notch (V).</label></div>
+    </div>
+
+    <div class="section-head" id="e2-sim"><h2>4. Virtual Experiment — BIOPAC AcqKnowledge Simulator</h2></div>
+    <div class="labgrid">
+      <div class="controls card">
+        <h3>DAQ & Subject Controls</h3>
+        <div class="control-group">
+          <label>Physiological State</label>
+          <select id="t_state"><option value="resting">Resting Subject (60 bpm)</option><option value="exercise">Post-Exercise Subject (110 bpm)</option></select>
+        </div>
+        <div class="control-group">
+          <label>Amplifier Gain (×) <output id="t_gainOut">1.8</output></label>
+          <input type="range" id="t_gain" min="0.5" max="2.5" step="0.1" value="1.8">
+        </div>
+        <button class="btn blue" id="t_recordBtn">● Start Acquisition</button>
+        <button class="btn secondary" id="t_stopBtn">■ Stop & Capture Waveform</button>
+      </div>
+      <div class="monitor-screen">
+        <div class="status-badge" id="t_status" style="background:#2563eb;">READY</div>
+        <h3 style="margin:0; color:white;">AcqKnowledge Carotid Pulse Oscilloscope</h3>
+        <canvas id="t_canvas" style="background:#001208; border-color:#064e3b;"></canvas>
+        <div class="metrics-row">
+          <div class="metric-box"><small>Heart Rate</small><strong id="t_hr">110</strong><span>bpm</span></div>
+          <div class="metric-box"><small>Systolic Peak</small><strong id="t_sys">2.16</strong><span>V</span></div>
+          <div class="metric-box"><small>Dicrotic Notch</small><strong id="t_dic">1.26</strong><span>V</span></div>
+          <div class="metric-box"><small>Pulse Period</small><strong id="t_per">0.55</strong><span>sec</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" id="e2-postlab"><h2>5. Post-Lab Assessment (5 MCQs)</h2></div>
+    <div class="quiz-box" id="postlab-exp2"></div>
+
+    <div class="section-head" id="e2-report"><h2>6. Student Observations & Report Generation</h2></div>
+    <div class="card">
+      <label for="obs-exp2" style="font-weight:700; color:var(--gold);">Student Observations / Inference:</label>
+      <textarea class="obs-input" id="obs-exp2" placeholder="Record your observations on the systolic peak, dicrotic notch position, and effect of exercise/gain..."></textarea>
+      <div class="report-cta">
+        <div>
+          <strong style="color:white; font-size:16px;">Ready to Generate Lab Report?</strong>
+          <p style="margin:4px 0 0; color:var(--muted); font-size:13px;">Compiles your parameters, waveform measurements, quiz scores, and weighted rubric into an SRM PDF report.</p>
+        </div>
+        <button class="btn gold" onclick="generateReport('exp2')">📄 Generate Experiment 2 Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXPERIMENT 3: DEFIBRILLATOR ==================== -->
+  <div id="exp3" class="tab-content">
+    <div class="eyebrow">Experiment 3 · Cardiac Resuscitation Instrumentation</div>
+    <h1 style="margin:4px 0; font-size:30px;">Working of DC Defibrillator</h1>
+    <p style="color:var(--muted); margin-top:4px;"><b>Aim:</b> To study the working of a DC defibrillator and observe the restoration of normal sinus rhythm from fibrillating cardiac states.</p>
+    <div class="subnav">
+      <a href="#e3-theory">1. Theory</a>
+      <a href="#e3-prelab">2. Pre-Lab Quiz</a>
+      <a href="#e3-proc">3. Procedure</a>
+      <a href="#e3-sim">4. Virtual Experiment</a>
+      <a href="#e3-postlab">5. Post-Lab Quiz</a>
+      <a href="#e3-report">6. Result & Report</a>
+    </div>
+
+    <div class="section-head" id="e3-theory"><h2>1. Introduction & Theory</h2></div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Ventricular Fibrillation & Countershock</h3>
+        <p>Ventricular fibrillation (V-Fib) is an uncoordinated, asynchronous contraction of ventricular myocardium causing immediate loss of cardiac output and fatal cerebral hypoxia within 5 minutes. Delivering a high-energy DC shock depolarizes all myocardial cells simultaneously, allowing the SA node to re-establish normal sinus rhythm.</p>
+      </div>
+      <div class="card">
+        <h3>DC Defibrillator Circuit & Waveforms</h3>
+        <p>A variable autotransformer feeds a step-up transformer and diode rectifier to charge an oil-filled storage capacitor. During discharge across the thorax (50–100 Ω impedance), a series inductor slows current rise to shape the pulse. Biphasic waveforms reverse polarity mid-shock and achieve higher efficacy at lower energies than monophasic pulses.</p>
+      </div>
+    </div>
+
+    <div class="section-head" id="e3-prelab"><h2>2. Pre-Lab Assessment (5 MCQs)</h2></div>
+    <div class="quiz-box" id="prelab-exp3"></div>
+
+    <div class="section-head" id="e3-proc"><h2>3. Standard Operating Procedure</h2></div>
+    <div class="procedure-list" id="proc-exp3">
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp3')"><label><b>1. Simulator Connection</b>Switch ON the DC defibrillator and ECG simulator; route simulator ECG to monitor.</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp3')"><label><b>2. Mode & Rhythm Setup</b>Select V-Fib (Manual asynchronous mode) or A-Fib (Synch cardioversion mode).</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp3')"><label><b>3. Capacitor Charging</b>Select desired energy level (e.g., 200 J – 360 J) and press Charge Capacitor.</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp3')"><label><b>4. Shock Delivery</b>Discharge energy across 50 Ω patient load and verify normal sinus rhythm restoration.</label></div>
+    </div>
+
+    <div class="section-head" id="e3-sim"><h2>4. Virtual Experiment — DC Defibrillator Simulator</h2></div>
+    <div class="labgrid">
+      <div class="controls card">
+        <h3>Defibrillator Control Panel</h3>
+        <div class="control-group">
+          <label>Simulated Cardiac Rhythm</label>
+          <select id="d_rhythm"><option value="vfib">Ventricular Fibrillation (V-Fib)</option><option value="afib">Atrial Fibrillation (A-Fib)</option><option value="normal">Normal Sinus Rhythm</option></select>
+        </div>
+        <div class="control-group">
+          <label>Selected Energy (Joules) <output id="d_energyOut">300</output></label>
+          <input type="range" id="d_energy" min="50" max="360" step="10" value="300">
+        </div>
+        <button class="btn gold" id="d_chargeBtn">⚡ Charge Capacitor</button>
+        <button class="btn danger" id="d_shockBtn" disabled>💥 DISCHARGE (SHOCK)</button>
+        <p id="d_msg" style="color:var(--gold); font-size:12.5px; text-align:center; margin:6px 0 0;">Select arrhythmia & charge capacitor.</p>
+      </div>
+      <div class="monitor-screen">
+        <div class="status-badge" id="d_status" style="background:var(--danger);">V-FIB DETECTED</div>
+        <h3 style="margin:0; color:white;">Patient ECG & Defibrillator Monitor</h3>
+        <canvas id="d_canvas" style="background:#081710; border-color:#143320;"></canvas>
+        <div class="metrics-row">
+          <div class="metric-box"><small>Stored Energy</small><strong id="d_cap">0</strong><span>Joules</span></div>
+          <div class="metric-box"><small>Heart Rate</small><strong id="d_hr">---</strong><span>bpm</span></div>
+          <div class="metric-box"><small>Defib Mode</small><strong id="d_sync">Manual</strong><span>Sync</span></div>
+          <div class="metric-box"><small>Thoracic Load</small><strong>50 Ω</strong><span>Impedance</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" id="e3-postlab"><h2>5. Post-Lab Assessment (5 MCQs)</h2></div>
+    <div class="quiz-box" id="postlab-exp3"></div>
+
+    <div class="section-head" id="e3-report"><h2>6. Student Observations & Report Generation</h2></div>
+    <div class="card">
+      <label for="obs-exp3" style="font-weight:700; color:var(--gold);">Student Observations / Inference:</label>
+      <textarea class="obs-input" id="obs-exp3" placeholder="Record your observation on energy threshold required to convert V-Fib/A-Fib and difference between Manual and Synch modes..."></textarea>
+      <div class="report-cta">
+        <div>
+          <strong style="color:white; font-size:16px;">Ready to Generate Lab Report?</strong>
+          <p style="margin:4px 0 0; color:var(--muted); font-size:13px;">Compiles your shock parameters, ECG conversion outcome, quiz scores, and weighted rubric into an SRM PDF report.</p>
+        </div>
+        <button class="btn gold" onclick="generateReport('exp3')">📄 Generate Experiment 3 Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXPERIMENT 4: NCV ==================== -->
+  <div id="exp4" class="tab-content">
+    <div class="eyebrow">Experiment 4 · Electrodiagnostic Neurology</div>
+    <h1 style="margin:4px 0; font-size:30px;">Measurement of Nerve Conduction Velocity (NCV)</h1>
+    <p style="color:var(--muted); margin-top:4px;"><b>Aim:</b> To determine the Motor Nerve Conduction Velocity (MNCV) of the median nerve using surface electrode stimulation and recording, and analyze CMAP latencies and amplitude.</p>
+    <div class="subnav">
+      <a href="#e4-theory">1. Theory</a>
+      <a href="#e4-prelab">2. Pre-Lab Quiz</a>
+      <a href="#e4-proc">3. Procedure</a>
+      <a href="#e4-sim">4. Virtual Experiment</a>
+      <a href="#e4-postlab">5. Post-Lab Quiz</a>
+      <a href="#e4-report">6. Result & Report</a>
+    </div>
+
+    <div class="section-head" id="e4-theory"><h2>1. Introduction & Theory</h2></div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Motor Nerve Conduction Study (MNCS)</h3>
+        <p>Nerve Conduction Velocity (NCV) measures the propagation speed of an evoked action potential along a peripheral nerve. For the <b>Median Nerve</b>, surface recording electrodes are placed over the <b>Abductor Pollicis Brevis (APB)</b> muscle (Active Ra over belly, Reference Rr over tendon, Ground GND on dorsum). Supramaximal stimulation is applied at two sites: <b>S1 (Wrist)</b> and <b>S2 (Elbow)</b>.</p>
+      </div>
+      <div class="card">
+        <h3>Latency Subtraction & Velocity Formula</h3>
+        <p>Distal latency ($Lat_1$) includes nerve conduction plus neuromuscular junction delay. Subtracting $Lat_1$ from proximal elbow latency ($Lat_2$) isolates pure nerve conduction time across the wrist–elbow segment:</p>
+        <div class="formula">CV (m/s) = Distance (mm) ÷ [Proximal Latency Lat₂ (ms) − Distal Latency Lat₁ (ms)]</div>
+        <p>Normal median motor NCV reference range: <b>50 – 70 m/s</b>.</p>
+      </div>
+    </div>
+
+    <div class="section-head" id="e4-prelab"><h2>2. Pre-Lab Assessment (5 MCQs)</h2></div>
+    <div class="quiz-box" id="prelab-exp4"></div>
+
+    <div class="section-head" id="e4-proc"><h2>3. Standard Operating Procedure</h2></div>
+    <div class="procedure-list" id="proc-exp4">
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp4')"><label><b>1. Electrode Placement</b>Place Active (Ra) on APB belly, Reference (Rr) on APB tendon, and Ground (GND) on hand dorsum.</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp4')"><label><b>2. Distal Stimulation (S1)</b>Stimulate median nerve at the wrist with supramaximal current and record Distal Latency (Lat 1).</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp4')"><label><b>3. Proximal Stimulation (S2)</b>Stimulate at the elbow crease and record Proximal Latency (Lat 2) and CMAP amplitude.</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp4')"><label><b>4. Distance & CV Calculation</b>Measure S1–S2 surface distance (mm) and compute Conduction Velocity (m/s).</label></div>
+    </div>
+
+    <div class="section-head" id="e4-sim"><h2>4. Virtual Experiment — RMS Aleron NCV Acquisition Simulator</h2></div>
+    <div class="labgrid">
+      <div class="controls card">
+        <h3>Stimulator & Subject Setup</h3>
+        <div class="control-group">
+          <label>Clinical Case Profile</label>
+          <select id="n_case">
+            <option value="normal">Healthy Subject (Normal ~58 m/s)</option>
+            <option value="cts">Carpal Tunnel / Demyelination (~38 m/s)</option>
+            <option value="cold">Cold Limb / Mild Slowing (~46 m/s)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Wrist–Elbow Distance (mm) <output id="n_distOut">240</output></label>
+          <input type="range" id="n_dist" min="200" max="280" step="5" value="240">
+        </div>
+        <div class="control-group">
+          <label>Stimulus Current (mA) <output id="n_currOut">15</output></label>
+          <input type="range" id="n_curr" min="5" max="25" step="1" value="15">
+        </div>
+        <button class="btn mint" id="n_stim1Btn">⚡ 1. Stimulate S1 (Wrist)</button>
+        <button class="btn blue" id="n_stim2Btn">⚡ 2. Stimulate S2 (Elbow)</button>
+        <button class="btn gold" id="n_calcBtn">📐 3. Compute NCV</button>
+      </div>
+      <div class="monitor-screen">
+        <div class="status-badge" id="n_status" style="background:#6366f1;">MEDIAN (MOTOR) · APB</div>
+        <h3 style="margin:0; color:white;">CMAP Traces: S1 Wrist (Top) & S2 Elbow (Bottom)</h3>
+        <canvas id="n_canvas" style="background:#070a14; border-color:#312e81;"></canvas>
+        <div class="metrics-row">
+          <div class="metric-box"><small>S1 Wrist Latency</small><strong id="n_lat1">--</strong><span>ms</span></div>
+          <div class="metric-box"><small>S2 Elbow Latency</small><strong id="n_lat2">--</strong><span>ms</span></div>
+          <div class="metric-box"><small>CMAP Amplitude</small><strong id="n_amp">--</strong><span>mV</span></div>
+          <div class="metric-box"><small>Conduction Velocity</small><strong id="n_cv">--</strong><span>m/s</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" id="e4-postlab"><h2>5. Post-Lab Assessment (5 MCQs)</h2></div>
+    <div class="quiz-box" id="postlab-exp4"></div>
+
+    <div class="section-head" id="e4-report"><h2>6. Student Observations & Report Generation</h2></div>
+    <div class="card">
+      <label for="obs-exp4" style="font-weight:700; color:var(--gold);">Student Observations / Inference:</label>
+      <textarea class="obs-input" id="obs-exp4" placeholder="Note whether the measured Median MNCV falls within the normal 50–70 m/s reference range and explain latency shift between S1 and S2..."></textarea>
+      <div class="report-cta">
+        <div>
+          <strong style="color:white; font-size:16px;">Ready to Generate Lab Report?</strong>
+          <p style="margin:4px 0 0; color:var(--muted); font-size:13px;">Compiles your S1/S2 latencies, distance, calculated NCV, quiz scores, and weighted rubric into an SRM PDF report.</p>
+        </div>
+        <button class="btn gold" onclick="generateReport('exp4')">📄 Generate Experiment 4 Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXPERIMENT 5: PACEMAKER ==================== -->
+  <div id="exp5" class="tab-content">
+    <div class="eyebrow">Experiment 5 · Cardiac Rhythm Management</div>
+    <h1 style="margin:4px 0; font-size:30px;">Working Principle of Cardiac Pacemaker</h1>
+    <p style="color:var(--muted); margin-top:4px;"><b>Aim:</b> To study the working principle, types, and operation of cardiac pacemakers used for the regulation of heart rhythm.</p>
+    <div class="subnav">
+      <a href="#e5-theory">1. Theory</a>
+      <a href="#e5-prelab">2. Pre-Lab Quiz</a>
+      <a href="#e5-proc">3. Procedure</a>
+      <a href="#e5-sim">4. Virtual Experiment</a>
+      <a href="#e5-postlab">5. Post-Lab Quiz</a>
+      <a href="#e5-report">6. Result & Report</a>
+    </div>
+
+    <div class="section-head" id="e5-theory"><h2>1. Introduction & Theory</h2></div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Pacemaker Classification & Clinical Role</h3>
+        <p>A pacemaker is a battery-powered electronic pulse generator connected via insulated leads to the myocardium to treat bradycardia, sick sinus syndrome, and AV block. Devices may be temporary (external) or permanent (implanted), single/dual/triple chambered, and operate in <b>Demand</b>, <b>Fixed-Rate</b>, or <b>Rate-Responsive</b> modes.</p>
+      </div>
+      <div class="card">
+        <h3>Demand Pacemaker Block Architecture</h3>
+        <p><b>Transmitting Section:</b> Oscillator → Refractory Generator (250 ms delay) → Pulse Width Control (0.1–2.1 ms) → Amplitude Control (up to 5 V) → Paced Output.<br>
+        <b>Receiving Section:</b> QRS Bandpass Filter (22–45 Hz, Gain 10) → QRS Detector → Refractory Generator → Sync Generator (resets oscillator clock whenever an intrinsic R-wave is sensed within the escape interval).</p>
+      </div>
+    </div>
+
+    <div class="section-head" id="e5-prelab"><h2>2. Pre-Lab Assessment (5 MCQs)</h2></div>
+    <div class="quiz-box" id="prelab-exp5"></div>
+
+    <div class="section-head" id="e5-proc"><h2>3. Standard Operating Procedure</h2></div>
+    <div class="procedure-list" id="proc-exp5">
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp5')"><label><b>1. Patient Simulator Setup</b>Select an abnormal intrinsic rhythm (Bradycardia 40 bpm or Complete AV Block 32 bpm).</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp5')"><label><b>2. Operating Mode Selection</b>Choose Demand (VVI) or Fixed-Rate (VOO) pacing mode on the pacemaker unit.</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp5')"><label><b>3. Output Pulse Tuning</b>Configure Paced Rate (ppm), Pulse Amplitude (V), and Pulse Width (ms).</label></div>
+      <div class="step"><input type="checkbox" onchange="updateProgress('exp5')"><label><b>4. Capture & Escape Analysis</b>Observe pacing spikes on the ECG monitor and verify escape interval (60000 / Rate ms).</label></div>
+    </div>
+
+    <div class="section-head" id="e5-sim"><h2>4. Virtual Experiment — Cardiac Pacemaker Simulator</h2></div>
+    <div class="labgrid">
+      <div class="controls card">
+        <h3>Pacemaker Controls</h3>
+        <div class="control-group">
+          <label>Intrinsic Patient Rhythm</label>
+          <select id="p_rhythm">
+            <option value="brady">Sinus Bradycardia (40 bpm)</option>
+            <option value="avblock">Complete AV Block (32 bpm)</option>
+            <option value="normal">Normal Intrinsic Rhythm (80 bpm)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Pacemaker Mode</label>
+          <select id="p_mode">
+            <option value="demand">Demand Mode (VVI)</option>
+            <option value="fixed">Fixed-Rate Mode (VOO)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Paced Rate (ppm) <output id="p_rateOut">70</output></label>
+          <input type="range" id="p_rate" min="50" max="110" step="5" value="70">
+        </div>
+        <div class="control-group">
+          <label>Pulse Amplitude (V) <output id="p_ampOut">5.0</output></label>
+          <input type="range" id="p_amp" min="0.5" max="5.0" step="0.5" value="5.0">
+        </div>
+        <div class="control-group">
+          <label>Pulse Width (ms) <output id="p_pwOut">1.0</output></label>
+          <input type="range" id="p_pw" min="0.1" max="2.1" step="0.2" value="1.0">
+        </div>
+        <button class="btn mint" id="p_startBtn">▶ Activate Pacemaker</button>
+        <button class="btn secondary" id="p_stopBtn">■ Pause & Record</button>
+      </div>
+      <div class="monitor-screen">
+        <div class="status-badge" id="p_status" style="background:#3b304b;">STANDBY</div>
+        <h3 style="margin:0; color:white;">Paced ECG & Stimulus Spike Monitor</h3>
+        <canvas id="p_canvas" style="background:#081612; border-color:#134e4a;"></canvas>
+        <div class="metrics-row">
+          <div class="metric-box"><small>Effective Rate</small><strong id="p_effHr">40</strong><span>bpm</span></div>
+          <div class="metric-box"><small>Escape Interval</small><strong id="p_esc">857</strong><span>ms</span></div>
+          <div class="metric-box"><small>Capture Status</small><strong id="p_cap">Standby</strong><span>Output</span></div>
+          <div class="metric-box"><small>Refractory Period</small><strong>250</strong><span>ms</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" id="e5-postlab"><h2>5. Post-Lab Assessment (5 MCQs)</h2></div>
+    <div class="quiz-box" id="postlab-exp5"></div>
+
+    <div class="section-head" id="e5-report"><h2>6. Student Observations & Report Generation</h2></div>
+    <div class="card">
+      <label for="obs-exp5" style="font-weight:700; color:var(--gold);">Student Observations / Inference:</label>
+      <textarea class="obs-input" id="obs-exp5" placeholder="Compare Demand mode (inhibited when intrinsic rate > paced rate) vs Fixed-rate pacing and note capture threshold..."></textarea>
+      <div class="report-cta">
+        <div>
+          <strong style="color:white; font-size:16px;">Ready to Generate Lab Report?</strong>
+          <p style="margin:4px 0 0; color:var(--muted); font-size:13px;">Compiles your pacing settings, escape interval, quiz scores, and weighted rubric into an SRM PDF report.</p>
+        </div>
+        <button class="btn gold" onclick="generateReport('exp5')">📄 Generate Experiment 5 Report</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== SRM LAB REPORT MODAL ==================== -->
+<div class="modal-overlay" id="reportModal">
+  <div class="modal-actions">
+    <button class="btn mint" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    <button class="btn danger" onclick="closeReport()">✕ Close</button>
+  </div>
+  <div class="report-sheet" id="reportContent"></div>
+</div>
+
+<script>
+// ==================== NAVIGATION ====================
+function switchTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector(`nav button[onclick="switchTab('${id}')"]`)?.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ==================== EXPERIMENT METADATA & QUIZZES ====================
+const EXP_DATA = {
+  exp1: {
+    num: 1,
+    title: "Study of Ventilators",
+    aim: "To study the working of a mechanical ventilator, its controls, operating modes, and ventilation parameters using a test lung.",
+    resultText: "Thus, the working of a positive-pressure mechanical ventilator, its operating modes, and control parameters were studied and minute ventilation (VE = VT × f) was verified.",
+    prelab: [
+      { q: "1. Natural inspiration occurs primarily due to:", opts: ["Positive alveolar pressure", "Contraction of diaphragm and intercostal muscles creating negative pleural pressure", "Passive lung recoil"], ans: 1 },
+      { q: "2. During inspiration in a positive-pressure ventilator, the exhalation outlet is:", opts: ["Closed", "Fully open to atmosphere", "Disconnected"], ans: 0 },
+      { q: "3. Which equation defines Minute Volume (VE)?", opts: ["VE = VT ÷ f", "VE = VT × f", "VE = VT − VD"], ans: 1 },
+      { q: "4. What is the function of PEEP (Positive End-Expiratory Pressure)?", opts: ["Drops airway pressure below zero", "Maintains airway pressure above atmospheric at end-expiration", "Measures blood oxygen"], ans: 1 },
+      { q: "5. Which sensor measures oxygen fraction in a modern microprocessor ventilator?", opts: ["Fuel-cell sensor with thermistor compensation", "Strain-gauge bridge", "Variable orifice flow sensor"], ans: 0 }
+    ],
+    postlab: [
+      { q: "1. If Tidal Volume is 500 mL (0.5 L) and Respiratory Rate is 12 bpm, Minute Volume is:", opts: ["4.0 L/min", "6.0 L/min", "12.0 L/min"], ans: 1 },
+      { q: "2. In which mode are mandatory breaths synchronized with the patient's own inspiratory effort?", opts: ["CMV", "SIMV", "CPAP"], ans: 1 },
+      { q: "3. When airway pressure equals alveolar pressure at end-inspiration, gas flow becomes:", opts: ["Maximum", "Zero (inspiratory pause)", "Negative"], ans: 1 },
+      { q: "4. At what high-pressure limit does the mechanical safety relief valve open?", opts: ["Above 110 cmH₂O", "Above 20 cmH₂O", "Below −10 cmH₂O"], ans: 0 },
+      { q: "5. Alveolar ventilation volume (VTalv) is equal to:", opts: ["VT + VD", "VT − VD (Tidal volume minus dead space)", "VT × FiO₂"], ans: 1 }
+    ]
+  },
+  exp2: {
+    num: 2,
+    title: "Tonometry and Analysis of Arterial Pulse Waveform",
+    aim: "To study the principle of applanation tonometry and record the carotid arterial pulse waveform using BIOPAC data acquisition system and AcqKnowledge software.",
+    resultText: "Thus, the principle of arterial tonometry was studied, and the carotid arterial pulse waveform (systolic upstroke, dicrotic notch, and diastolic runoff) was recorded and analyzed.",
+    prelab: [
+      { q: "1. Tonometry measures pressure by sensing the force required to:", opts: ["Heat a tissue", "Flatten (applanate) a curved surface", "Measure blood viscosity"], ans: 1 },
+      { q: "2. Which superficial artery is commonly palpated for carotid arterial tonometry?", opts: ["Femoral artery", "Carotid artery", "Pulmonary artery"], ans: 1 },
+      { q: "3. What does the dicrotic notch in an arterial pulse waveform signify?", opts: ["Atrial depolarization", "Closure of the aortic valve", "Opening of the mitral valve"], ans: 1 },
+      { q: "4. Which data acquisition hardware and software are used in this experiment?", opts: ["BIOPAC DAQ system and AcqKnowledge software", "RMS Aleron and Nerve Guide", "DSO and LabVIEW"], ans: 0 },
+      { q: "5. The rapid initial upstroke of the arterial pulse corresponds to:", opts: ["Diastolic relaxation", "Left ventricular systolic ejection", "Venous return"], ans: 1 }
+    ],
+    postlab: [
+      { q: "1. Why must the pressure transducer flatten the arterial wall without completely occluding it?", opts: ["To neutralize circumferential wall tension and transmit true intraluminal pressure", "To stop blood flow", "To reduce skin temperature"], ans: 0 },
+      { q: "2. Increasing the amplifier gain from 1.0× to 1.8× affects which waveform parameter?", opts: ["Heart rate (bpm)", "Measured voltage amplitude (V)", "Aortic valve timing"], ans: 1 },
+      { q: "3. Under post-exercise conditions (110 bpm vs 60 bpm resting), the cardiac cycle period:", opts: ["Increases", "Decreases", "Remains unchanged"], ans: 1 },
+      { q: "4. Frequency-domain analysis of the recorded arterial pulse in AcqKnowledge is performed using:", opts: ["Fast Fourier Transform (FFT)", "Ohm's Law", "Laplace Transform"], ans: 0 },
+      { q: "5. The gradual downstroke following the dicrotic notch represents:", opts: ["Isovolumetric contraction", "Diastolic relaxation and peripheral vascular runoff", "QRS complex"], ans: 1 }
+    ]
+  },
+  exp3: {
+    num: 3,
+    title: "Working of DC Defibrillator",
+    aim: "To study the working of a DC defibrillator and observe the restoration of normal sinus rhythm from fibrillating cardiac states.",
+    resultText: "Thus, the working principle and operational modes of a DC defibrillator were studied, demonstrating successful conversion of fibrillation into normal sinus rhythm.",
+    prelab: [
+      { q: "1. Ventricular fibrillation leads to irreversible brain damage or death if not reversed within:", opts: ["5 minutes", "30 minutes", "1 hour"], ans: 0 },
+      { q: "2. What is the typical ohmic thoracic resistance represented by a patient across external paddles?", opts: ["5–10 Ω", "50–100 Ω", "10 kΩ"], ans: 1 },
+      { q: "3. Which component stores electrical energy in a DC defibrillator?", opts: ["Step-down transformer", "Oil-filled microfarad capacitor", "Strain gauge"], ans: 1 },
+      { q: "4. Which defibrillator mode must be selected during Ventricular Fibrillation (V-Fib)?", opts: ["Manual (asynchronous) mode", "Synch mode", "Demand mode"], ans: 0 },
+      { q: "5. What is the function of the series inductor in the defibrillator discharge circuit?", opts: ["Increases peak voltage", "Slows capacitor discharge to produce a physiologically favorable pulse shape", "Rectifies AC to DC"], ans: 1 }
+    ],
+    postlab: [
+      { q: "1. In Synch (cardioversion) mode for A-Fib, the shock is synchronized with the:", opts: ["T-wave peak", "Rising edge of the R-wave (QRS complex)", "P-wave onset"], ans: 1 },
+      { q: "2. Why do biphasic defibrillators require lower energy than monophasic defibrillators?", opts: ["They reverse current polarity mid-shock for higher myocardial efficacy", "They eliminate thoracic impedance", "They do not use capacitors"], ans: 0 },
+      { q: "3. What happens physiologically when a high-energy countershock traverses the heart?", opts: ["All myocardial fibers depolarize simultaneously, allowing normal pacemaker takeover", "Heart muscle is permanently paralyzed", "Coronary arteries dilate"], ans: 0 },
+      { q: "4. External defibrillation requires higher energy than internal defibrillation because:", opts: ["Chest wall and lungs add series impedance", "The heart is smaller externally", "Internal electrodes are insulated"], ans: 0 },
+      { q: "5. If a low-energy shock (e.g., 50 J) fails to terminate V-Fib, the correct procedure is to:", opts: ["Switch to Synch mode", "Charge the defibrillator to a higher energy level and repeat discharge", "Turn off the ECG monitor"], ans: 1 }
+    ]
+  },
+  exp4: {
+    num: 4,
+    title: "Measurement of Nerve Conduction Velocity (NCV)",
+    aim: "To determine the Motor Nerve Conduction Velocity (MNCV) of the median nerve in a human subject using surface electrode stimulation and recording, and to record latencies, amplitude, and conduction velocity of the evoked CMAP.",
+    resultText: "Thus, the Motor Nerve Conduction Velocity (MNCV) of the median nerve over the wrist–elbow segment was measured and evaluated against standard electrodiagnostic reference values.",
+    prelab: [
+      { q: "1. Which muscle is recorded from during a Median Nerve Motor NCV study?", opts: ["Biceps Brachii", "Abductor Pollicis Brevis (APB)", "Gastrocnemius"], ans: 1 },
+      { q: "2. What does CMAP stand for in motor nerve conduction studies?", opts: ["Central Motor Action Pulse", "Compound Muscle Action Potential", "Cardiac Muscle Activation Potential"], ans: 1 },
+      { q: "3. Why is the median nerve stimulated at two sites (Wrist S1 and Elbow S2)?", opts: ["To subtract distal neuromuscular junction delay and isolate segment velocity", "To double the voltage amplitude", "To avoid using a ground electrode"], ans: 0 },
+      { q: "4. Where is the Ground (GND) electrode placed during median motor NCV recording?", opts: ["Over the dorsum of the hand", "At the axilla", "Over the forehead"], ans: 0 },
+      { q: "5. Why is supramaximal stimulus intensity required at each stimulation site?", opts: ["To ensure all motor axons in the nerve bundle are depolarized", "To cool the limb", "To increase skin impedance"], ans: 0 }
+    ],
+    postlab: [
+      { q: "1. If Wrist–Elbow distance is 240 mm, Distal Latency is 3.2 ms, and Proximal Latency is 7.2 ms, what is CV?", opts: ["40 m/s", "60 m/s", "75 m/s"], ans: 1 },
+      { q: "2. What is the normal reference range for human median motor nerve conduction velocity?", opts: ["10–20 m/s", "50–70 m/s", "100–120 m/s"], ans: 1 },
+      { q: "3. How does a cold limb affect measured nerve conduction velocity?", opts: ["Falsely slows conduction velocity", "Increases conduction velocity", "Has no effect"], ans: 0 },
+      { q: "4. Prolonged distal latency across the wrist in the median nerve is a hallmark finding in:", opts: ["Carpal Tunnel Syndrome", "Ventricular Fibrillation", "Asthma"], ans: 0 },
+      { q: "5. Latency in an NCV trace is measured from the stimulus artifact to the:", opts: ["Peak of the wave", "Onset of the CMAP deflection", "End of the baseline"], ans: 1 }
+    ]
+  },
+  exp5: {
+    num: 5,
+    title: "Working Principle of Pacemaker",
+    aim: "To study the working principle, types, and operation of cardiac pacemakers used for the regulation of heart rhythm.",
+    resultText: "Thus, the operation and functional characteristics of cardiac pacemakers (demand and fixed-rate modes) were studied, confirming rhythmic myocardial capture when intrinsic pacing is absent or slow.",
+    prelab: [
+      { q: "1. What is the most common clinical indication for implanting a cardiac pacemaker?", opts: ["Bradycardia (abnormally slow heart rate)", "Sinus tachycardia", "Hypertension"], ans: 0 },
+      { q: "2. How does a Demand (VVI) pacemaker respond when it detects an intrinsic R-wave?", opts: ["Delivers an immediate high-energy shock", "Resets its internal oscillator clock and inhibits pacing output", "Switches to fixed-rate mode"], ans: 1 },
+      { q: "3. What is the passband frequency range of the QRS bandpass filter in the pacemaker sensing circuit?", opts: ["0.1–2 Hz", "22–45 Hz", "100–500 Hz"], ans: 1 },
+      { q: "4. What is the typical refractory period generated after a sensed R-wave or paced pulse?", opts: ["10 ms", "250 ms", "2000 ms"], ans: 1 },
+      { q: "5. Which pacemaker type discharges steadily regardless of the heart's natural electrical activity?", opts: ["Demand pacemaker", "Fixed-rate (asynchronous) pacemaker", "Rate-responsive pacemaker"], ans: 1 }
+    ],
+    postlab: [
+      { q: "1. If a pacemaker is set to a paced rate of 75 ppm, what is its escape interval?", opts: ["600 ms", "800 ms", "1000 ms"], ans: 1 },
+      { q: "2. What are the typical pulse width and output voltage ranges of the pacemaker transmitting section?", opts: ["0.1–2.1 ms pulse width and 5 V amplitude", "50–100 ms pulse width and 2000 V", "10–20 sec and 0.1 V"], ans: 0 },
+      { q: "3. Why is a refractory generator included in the pacemaker sensing circuit?", opts: ["To prevent the sensing amplifier from falsely triggering on T-waves or after-potentials", "To charge the battery", "To increase heart rate during sleep"], ans: 0 },
+      { q: "4. In Demand mode, if the patient's intrinsic heart rate is 80 bpm and paced rate is set to 70 ppm, the pacemaker will:", opts: ["Pace continuously at 70 ppm", "Remain inhibited (0 pacing spikes delivered)", "Deliver 150 bpm"], ans: 1 },
+      { q: "5. Which pacemaker type uses physiological sensors to adjust heart rate during physical activity?", opts: ["Fixed-rate pacemaker", "Rate-responsive pacemaker", "External wristwatch pacer"], ans: 1 }
+    ]
+  }
+};
+
+// State tracker for grading & reports
+const STATE = {
+  exp1: { simRun: false, preScore: null, postScore: null, procPct: 0 },
+  exp2: { simRun: false, preScore: null, postScore: null, procPct: 0 },
+  exp3: { simRun: false, preScore: null, postScore: null, procPct: 0 },
+  exp4: { simRun: false, s1Done: false, s2Done: false, calcDone: false, lat1: 3.1, lat2: 7.2, amp: 11.4, cv: 58.5, preScore: null, postScore: null, procPct: 0 },
+  exp5: { simRun: false, preScore: null, postScore: null, procPct: 0 }
+};
+
+// Render all quizzes on load
+function initQuizzes() {
+  Object.keys(EXP_DATA).forEach(expId => {
+    ['prelab', 'postlab'].forEach(type => {
+      const container = document.getElementById(`${type}-${expId}`);
+      const questions = EXP_DATA[expId][type];
+      let html = '';
+      questions.forEach((item, idx) => {
+        html += `<div class="quiz-q"><p>${item.q}</p>`;
+        item.opts.forEach((opt, oIdx) => {
+          html += `<label><input type="radio" name="${expId}_${type}_q${idx}" value="${oIdx}"> ${opt}</label>`;
+        });
+        html += `</div>`;
+      });
+      html += `<div style="margin-top:12px; display:flex; align-items:center; gap:12px;">
+        <button class="btn secondary" onclick="gradeQuiz('${expId}','${type}')">Submit ${type === 'prelab' ? 'Pre-Lab' : 'Post-Lab'} Answers</button>
+        <span class="quiz-result" id="res-${type}-${expId}"></span>
+      </div>`;
+      container.innerHTML = html;
+    });
+  });
+}
+
+function gradeQuiz(expId, type) {
+  const questions = EXP_DATA[expId][type];
+  let correct = 0, answered = 0;
+  questions.forEach((item, idx) => {
+    const sel = document.querySelector(`input[name="${expId}_${type}_q${idx}"]:checked`);
+    if (sel) {
+      answered++;
+      if (+sel.value === item.ans) correct++;
+    }
+  });
+  if (answered < questions.length) {
+    alert(`Please answer all ${questions.length} questions before submitting.`);
+    return;
+  }
+  const pct = Math.round((correct / questions.length) * 100);
+  if (type === 'prelab') STATE[expId].preScore = pct;
+  else STATE[expId].postScore = pct;
+  document.getElementById(`res-${type}-${expId}`).textContent = `Score: ${correct}/${questions.length} (${pct}%) — Recorded for Report`;
+}
+
+function updateProgress(expId) {
+  const boxes = document.querySelectorAll(`#proc-${expId} input[type="checkbox"]`);
+  const checked = [...boxes].filter(b => b.checked).length;
+  STATE[expId].procPct = Math.round((checked / boxes.length) * 100);
+}
+
+// ==================== CANVAS GRID HELPER ====================
+function drawGrid(ctx, w, h, bg) {
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < w; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  for (let y = 0; y < h; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+}
+
+// ==================== EXP 1: VENTILATOR SIMULATOR ====================
+let v_running = false, v_phase = 0;
+['v_rate', 'v_vt', 'v_peep', 'v_fio2'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateVentMetrics);
+});
+document.getElementById('v_mode').addEventListener('change', updateVentMetrics);
+
+function updateVentMetrics() {
+  const rate = +document.getElementById('v_rate').value;
+  const vt = +document.getElementById('v_vt').value;
+  const peep = +document.getElementById('v_peep').value;
+  const fio2 = +document.getElementById('v_fio2').value;
+  document.getElementById('v_rateOut').textContent = rate;
+  document.getElementById('v_vtOut').textContent = vt;
+  document.getElementById('v_peepOut').textContent = peep;
+  document.getElementById('v_fio2Out').textContent = fio2;
+
+  const ve = ((vt / 1000) * rate).toFixed(1);
+  const pip = (peep + (vt / 1000) * 25 + 5).toFixed(1);
+  document.getElementById('v_veMetric').textContent = ve;
+  document.getElementById('v_pipMetric').textContent = pip;
+  document.getElementById('v_fiMetric').textContent = fio2 + '%';
+  document.getElementById('v_delMetric').textContent = vt;
+}
+document.getElementById('v_startBtn').onclick = () => {
+  v_running = true; STATE.exp1.simRun = true;
+  document.getElementById('v_status').textContent = 'VENTILATING';
+  document.getElementById('v_status').style.background = '#10b981';
+};
+document.getElementById('v_stopBtn').onclick = () => {
+  v_running = false; STATE.exp1.simRun = true;
+  document.getElementById('v_status').textContent = 'CAPTURED / STANDBY';
+  document.getElementById('v_status').style.background = '#3b304b';
+};
+
+function renderVentCanvas() {
+  const c = document.getElementById('v_canvas');
+  const ctx = c.getContext('2d');
+  c.width = c.clientWidth || 600; c.height = 190;
+  drawGrid(ctx, c.width, c.height, '#080810');
+  const rate = +document.getElementById('v_rate').value;
+  const vt = +document.getElementById('v_vt').value;
+  const peep = +document.getElementById('v_peep').value;
+  const mode = document.getElementById('v_mode').value;
+  const pip = peep + (vt / 1000) * 25 + 5;
+  if (v_running) v_phase = (v_phase + (rate / 60) * 0.025) % 1;
+
+  ctx.strokeStyle = '#8de0c3'; ctx.lineWidth = 2.6; ctx.beginPath();
+  for (let x = 0; x < c.width; x++) {
+    const lp = (v_phase + x / (c.width * 0.55)) % 1;
+    let pVal = peep;
+    if (mode === 'SIMV' && lp > 0.72 && lp < 0.88) {
+      pVal = peep + 4 * Math.sin(((lp - 0.72) / 0.16) * Math.PI); // Spontaneous breath dip/bump
+    } else if (lp < 0.33) {
+      if (mode === 'Assist/Control' && lp < 0.04) pVal = peep - 2 * Math.sin((lp / 0.04) * Math.PI);
+      else pVal = peep + (pip - peep) * Math.sin((lp / 0.33) * Math.PI);
+    } else {
+      pVal = peep + (pip - peep) * 0.08 * Math.exp(-(lp - 0.33) * 9);
+    }
+    const y = c.height - 22 - (pVal / 45) * (c.height - 40);
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
+// ==================== EXP 2: TONOMETRY SIMULATOR ====================
+let t_running = false, t_phase = 0;
+document.getElementById('t_gain').addEventListener('input', updateTonoMetrics);
+document.getElementById('t_state').addEventListener('change', updateTonoMetrics);
+
+function updateTonoMetrics() {
+  const state = document.getElementById('t_state').value;
+  const gain = +document.getElementById('t_gain').value;
+  document.getElementById('t_gainOut').textContent = gain.toFixed(1);
+  const bpm = state === 'exercise' ? 110 : 60;
+  document.getElementById('t_hr').textContent = bpm;
+  document.getElementById('t_sys').textContent = (1.20 * gain).toFixed(2);
+  document.getElementById('t_dic').textContent = (0.70 * gain).toFixed(2);
+  document.getElementById('t_per').textContent = (60 / bpm).toFixed(2);
+}
+document.getElementById('t_recordBtn').onclick = () => {
+  t_running = true; STATE.exp2.simRun = true;
+  document.getElementById('t_status').textContent = 'RECORDING';
+  document.getElementById('t_status').style.background = '#ef4444';
+};
+document.getElementById('t_stopBtn').onclick = () => {
+  t_running = false; STATE.exp2.simRun = true;
+  document.getElementById('t_status').textContent = 'CAPTURED';
+  document.getElementById('t_status').style.background = '#2563eb';
+};
+
+function renderTonoCanvas() {
+  const c = document.getElementById('t_canvas');
+  const ctx = c.getContext('2d');
+  c.width = c.clientWidth || 600; c.height = 190;
+  drawGrid(ctx, c.width, c.height, '#001208');
+  const state = document.getElementById('t_state').value;
+  const gain = +document.getElementById('t_gain').value;
+  const bpm = state === 'exercise' ? 110 : 60;
+  if (t_running) t_phase = (t_phase + (bpm / 60) * 0.018) % 1;
+
+  ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.6; ctx.beginPath();
+  for (let x = 0; x < c.width; x++) {
+    const lp = (t_phase + x / (c.width * 0.55)) % 1;
+    let w = 0;
+    if (lp < 0.24) w = Math.sin((lp / 0.24) * Math.PI) * 58;
+    else if (lp < 0.62) {
+      w = Math.max(0, 32 * Math.cos(((lp - 0.24) / 0.38) * (Math.PI / 2)));
+      if (lp > 0.32 && lp < 0.43) w += 12 * Math.sin(((lp - 0.32) / 0.11) * Math.PI);
+    }
+    const y = c.height - 26 - w * gain;
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
+// ==================== EXP 3: DEFIBRILLATOR SIMULATOR ====================
+let d_phase = 0, d_stored = 0, d_rhythmState = 'vfib', d_preRhythm = 'Ventricular Fibrillation (V-Fib)', d_lastEnergy = 300;
+document.getElementById('d_energy').addEventListener('input', e => {
+  document.getElementById('d_energyOut').textContent = e.target.value;
+});
+document.getElementById('d_rhythm').addEventListener('change', e => {
+  d_rhythmState = e.target.value;
+  if (d_rhythmState === 'vfib') d_preRhythm = 'Ventricular Fibrillation (V-Fib)';
+  if (d_rhythmState === 'afib') d_preRhythm = 'Atrial Fibrillation (A-Fib)';
+  updateDefibUI();
+});
+document.getElementById('d_chargeBtn').onclick = () => {
+  if (d_rhythmState === 'normal') { alert('Patient is already in Normal Sinus Rhythm.'); return; }
+  d_stored = +document.getElementById('d_energy').value;
+  d_lastEnergy = d_stored;
+  document.getElementById('d_cap').textContent = d_stored;
+  document.getElementById('d_msg').textContent = `Capacitor charged to ${d_stored} J. Stand clear!`;
+  document.getElementById('d_shockBtn').disabled = false;
+};
+document.getElementById('d_shockBtn').onclick = () => {
+  STATE.exp3.simRun = true;
+  if (d_stored >= 150) {
+    d_rhythmState = 'normal';
+    document.getElementById('d_rhythm').value = 'normal';
+    document.getElementById('d_msg').textContent = `SHOCK DELIVERED (${d_stored} J). Normal Sinus Rhythm restored!`;
+  } else {
+    document.getElementById('d_msg').textContent = `Shock delivered (${d_stored} J) — Energy too low (<150 J) to convert arrhythmia!`;
+  }
+  d_stored = 0;
+  document.getElementById('d_cap').textContent = 0;
+  document.getElementById('d_shockBtn').disabled = true;
+  updateDefibUI();
+};
+function updateDefibUI() {
+  const st = document.getElementById('d_status');
+  if (d_rhythmState === 'normal') {
+    st.textContent = 'SINUS RHYTHM'; st.style.background = '#10b981'; st.style.color = '#000';
+    document.getElementById('d_hr').textContent = '72';
+    document.getElementById('d_sync').textContent = 'Manual';
+  } else if (d_rhythmState === 'vfib') {
+    st.textContent = 'V-FIB DETECTED'; st.style.background = '#ef4444'; st.style.color = '#fff';
+    document.getElementById('d_hr').textContent = '---';
+    document.getElementById('d_sync').textContent = 'Manual';
+  } else {
+    st.textContent = 'A-FIB DETECTED'; st.style.background = '#f59e0b'; st.style.color = '#000';
+    document.getElementById('d_hr').textContent = '140';
+    document.getElementById('d_sync').textContent = 'Synch';
+  }
+}
+function renderDefibCanvas() {
+  const c = document.getElementById('d_canvas');
+  const ctx = c.getContext('2d');
+  c.width = c.clientWidth || 600; c.height = 190;
+  drawGrid(ctx, c.width, c.height, '#081710');
+  d_phase += 0.015;
+  ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.3; ctx.beginPath();
+  for (let x = 0; x < c.width; x++) {
+    const t = d_phase + x / (c.width * 0.45);
+    let w = 0;
+    if (d_rhythmState === 'vfib') {
+      w = Math.sin(t * 16) * 24 + Math.cos(t * 31) * 12;
+    } else if (d_rhythmState === 'afib') {
+      const p = (t * 1.4) % 1;
+      if (p > 0.2 && p < 0.24) w = 62;
+      else if (p > 0.24 && p < 0.28) w = -18;
+      else w = Math.sin(t * 42) * 5;
+    } else {
+      const p = t % 1;
+      if (p > 0.1 && p < 0.16) w = Math.sin(((p - 0.1) / 0.06) * Math.PI) * 10;
+      else if (p > 0.22 && p < 0.24) w = -10;
+      else if (p > 0.24 && p < 0.28) w = 68;
+      else if (p > 0.28 && p < 0.31) w = -20;
+      else if (p > 0.42 && p < 0.56) w = Math.sin(((p - 0.42) / 0.14) * Math.PI) * 16;
+    }
+    const y = c.height / 2 - w;
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
+// ==================== EXP 4: NCV SIMULATOR ====================
+document.getElementById('n_dist').addEventListener('input', e => document.getElementById('n_distOut').textContent = e.target.value);
+document.getElementById('n_curr').addEventListener('input', e => document.getElementById('n_currOut').textContent = e.target.value);
+
+function getNCVParams() {
+  const cas = document.getElementById('n_case').value;
+  const dist = +document.getElementById('n_dist').value;
+  const curr = +document.getElementById('n_curr').value;
+  const supraFactor = curr >= 12 ? 1.0 : curr / 12;
+  let trueCV = 58.5, baseLat1 = 3.1, baseAmp = 11.4;
+  if (cas === 'cts') { trueCV = 38.0; baseLat1 = 5.4; baseAmp = 6.2; }
+  if (cas === 'cold') { trueCV = 46.2; baseLat1 = 3.8; baseAmp = 9.8; }
+  const lat1 = +(baseLat1 + (1 - supraFactor) * 0.4).toFixed(2);
+  const lat2 = +(lat1 + dist / trueCV).toFixed(2);
+  const amp = +(baseAmp * supraFactor).toFixed(1);
+  const cv = +(dist / (lat2 - lat1)).toFixed(1);
+  return { cas, dist, curr, lat1, lat2, amp, cv };
+}
+
+document.getElementById('n_stim1Btn').onclick = () => {
+  const p = getNCVParams();
+  STATE.exp4.s1Done = true; STATE.exp4.lat1 = p.lat1; STATE.exp4.amp = p.amp;
+  document.getElementById('n_lat1').textContent = p.lat1;
+  document.getElementById('n_amp').textContent = p.amp;
+  renderNCVCanvas();
+};
+document.getElementById('n_stim2Btn').onclick = () => {
+  const p = getNCVParams();
+  STATE.exp4.s2Done = true; STATE.exp4.lat2 = p.lat2;
+  document.getElementById('n_lat2').textContent = p.lat2;
+  renderNCVCanvas();
+};
+document.getElementById('n_calcBtn').onclick = () => {
+  const p = getNCVParams();
+  STATE.exp4.s1Done = true; STATE.exp4.s2Done = true; STATE.exp4.calcDone = true; STATE.exp4.simRun = true;
+  STATE.exp4.lat1 = p.lat1; STATE.exp4.lat2 = p.lat2; STATE.exp4.amp = p.amp; STATE.exp4.cv = p.cv;
+  document.getElementById('n_lat1').textContent = p.lat1;
+  document.getElementById('n_lat2').textContent = p.lat2;
+  document.getElementById('n_amp').textContent = p.amp;
+  document.getElementById('n_cv').textContent = p.cv;
+  renderNCVCanvas();
+};
+
+function renderNCVCanvas() {
+  const c = document.getElementById('n_canvas');
+  const ctx = c.getContext('2d');
+  c.width = c.clientWidth || 600; c.height = 190;
+  drawGrid(ctx, c.width, c.height, '#070a14');
+  const p = getNCVParams();
+
+  function drawCMAP(baseY, latMs, ampMv, color, label, active) {
+    ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif';
+    ctx.fillText(label, 10, baseY - 26);
+    ctx.strokeStyle = color; ctx.lineWidth = 2.3; ctx.beginPath();
+    for (let x = 0; x < c.width; x++) {
+      const tMs = (x / c.width) * 16; // 16 ms full scale
+      let yOff = 0;
+      if (active) {
+        if (tMs > 0.4 && tMs < 0.7) yOff = 18 * Math.sin(((tMs - 0.4) / 0.3) * Math.PI); // Stimulus artifact
+        else if (tMs >= latMs && tMs <= latMs + 4.5) {
+          const u = (tMs - latMs) / 4.5;
+          yOff = Math.sin(u * Math.PI * 2) * (ampMv * 2.5) * Math.exp(-u * 1.4);
+        }
+      }
+      const y = baseY - yOff;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  drawCMAP(55, p.lat1, p.amp, '#8de0c3', `Site S1 (Wrist) — Onset: ${STATE.exp4.s1Done ? p.lat1 + ' ms' : 'Pending'}`, STATE.exp4.s1Done);
+  drawCMAP(142, p.lat2, p.amp * 0.94, '#60a5fa', `Site S2 (Elbow) — Onset: ${STATE.exp4.s2Done ? p.lat2 + ' ms' : 'Pending'}`, STATE.exp4.s2Done);
+}
+
+// ==================== EXP 5: PACEMAKER SIMULATOR ====================
+let p_running = false, p_phase = 0;
+['p_rate', 'p_amp', 'p_pw'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updatePacerMetrics);
+});
+document.getElementById('p_rhythm').addEventListener('change', updatePacerMetrics);
+document.getElementById('p_mode').addEventListener('change', updatePacerMetrics);
+
+function updatePacerMetrics() {
+  const intr = document.getElementById('p_rhythm').value;
+  const mode = document.getElementById('p_mode').value;
+  const rate = +document.getElementById('p_rate').value;
+  const amp = +document.getElementById('p_amp').value;
+  const pw = +document.getElementById('p_pw').value;
+  document.getElementById('p_rateOut').textContent = rate;
+  document.getElementById('p_ampOut').textContent = amp.toFixed(1);
+  document.getElementById('p_pwOut').textContent = pw.toFixed(1);
+
+  const intrHr = intr === 'brady' ? 40 : (intr === 'avblock' ? 32 : 80);
+  const escMs = Math.round(60000 / rate);
+  document.getElementById('p_esc').textContent = escMs;
+
+  if (!p_running) {
+    document.getElementById('p_effHr').textContent = intrHr;
+    document.getElementById('p_cap').textContent = 'Standby';
+    return;
+  }
+  const captured = amp >= 1.5;
+  if (mode === 'demand' && intrHr >= rate) {
+    document.getElementById('p_effHr').textContent = intrHr;
+    document.getElementById('p_cap').textContent = 'Inhibited';
+  } else {
+    document.getElementById('p_effHr').textContent = captured ? rate : intrHr;
+    document.getElementById('p_cap').textContent = captured ? '100% Capture' : 'Non-Capture';
+  }
+}
+
+document.getElementById('p_startBtn').onclick = () => {
+  p_running = true; STATE.exp5.simRun = true;
+  document.getElementById('p_status').textContent = 'PACING ACTIVE';
+  document.getElementById('p_status').style.background = '#10b981';
+  updatePacerMetrics();
+};
+document.getElementById('p_stopBtn').onclick = () => {
+  p_running = false; STATE.exp5.simRun = true;
+  document.getElementById('p_status').textContent = 'CAPTURED / STANDBY';
+  document.getElementById('p_status').style.background = '#3b304b';
+  updatePacerMetrics();
+};
+
+function renderPacerCanvas() {
+  const c = document.getElementById('p_canvas');
+  const ctx = c.getContext('2d');
+  c.width = c.clientWidth || 600; c.height = 190;
+  drawGrid(ctx, c.width, c.height, '#081612');
+
+  const intr = document.getElementById('p_rhythm').value;
+  const mode = document.getElementById('p_mode').value;
+  const rate = +document.getElementById('p_rate').value;
+  const amp = +document.getElementById('p_amp').value;
+  const intrHr = intr === 'brady' ? 40 : (intr === 'avblock' ? 32 : 80);
+  const effRate = p_running ? ((mode === 'demand' && intrHr >= rate) ? intrHr : rate) : intrHr;
+  const pacingActive = p_running && !(mode === 'demand' && intrHr >= rate);
+  const captured = amp >= 1.5;
+
+  if (p_running) p_phase = (p_phase + (effRate / 60) * 0.016) % 1;
+
+  ctx.strokeStyle = '#2dd4bf'; ctx.lineWidth = 2.3; ctx.beginPath();
+  for (let x = 0; x < c.width; x++) {
+    const t = (p_phase + x / (c.width * 0.5)) % 1;
+    let w = 0;
+    if (pacingActive && t > 0.18 && t < 0.20) {
+      w = 72; // Sharp pacemaker stimulus spike
+    } else if (!pacingActive || captured) {
+      if (t > 0.20 && t < 0.26) w = pacingActive ? -42 : 64; // Wide paced QRS vs narrow intrinsic R
+      else if (t > 0.36 && t < 0.50) w = Math.sin(((t - 0.36) / 0.14) * Math.PI) * 15;
+    }
+    const y = c.height / 2 - w;
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
+// Unified Animation Loop
+function mainLoop() {
+  if (document.getElementById('exp1').classList.contains('active')) renderVentCanvas();
+  if (document.getElementById('exp2').classList.contains('active')) renderTonoCanvas();
+  if (document.getElementById('exp3').classList.contains('active')) renderDefibCanvas();
+  if (document.getElementById('exp4').classList.contains('active')) renderNCVCanvas();
+  if (document.getElementById('exp5').classList.contains('active')) renderPacerCanvas();
+  requestAnimationFrame(mainLoop);
+}
+
+// ==================== SRM REPORT GENERATOR ====================
+function getLetterGrade(score) {
+  if (score >= 91) return 'O';
+  if (score >= 81) return 'A+';
+  if (score >= 71) return 'A';
+  if (score >= 61) return 'B+';
+  if (score >= 56) return 'B';
+  if (score >= 50) return 'C';
+  return 'F';
+}
+
+function generateReport(expId) {
+  const sName = document.getElementById('stuName').value.trim();
+  const sReg = document.getElementById('stuReg').value.trim();
+  if (!sName || !sReg) {
+    alert('Please enter your Student Name and Register Number in the top bar before generating the report.');
+    document.getElementById('stuName').focus();
+    return;
+  }
+
+  const meta = EXP_DATA[expId];
+  const st = STATE[expId];
+  const obsText = document.getElementById(`obs-${expId}`).value.trim();
+  const nowStr = new Date().toLocaleString();
+
+  // Build Experiment-Specific Parameter & Calculation Rows
+  let paramRows = '', calcRows = '';
+  if (expId === 'exp1') {
+    const mode = document.getElementById('v_mode').value;
+    const rate = document.getElementById('v_rate').value;
+    const vt = document.getElementById('v_vt').value;
+    const peep = document.getElementById('v_peep').value;
+    const fio2 = document.getElementById('v_fio2').value;
+    const ve = document.getElementById('v_veMetric').textContent;
+    const pip = document.getElementById('v_pipMetric').textContent;
+    paramRows = `
+      <tr><td><b>Ventilation Mode</b></td><td>${mode}</td><td><b>Set Tidal Volume (VT)</b></td><td>${vt} mL</td></tr>
+      <tr><td><b>Respiratory Rate (f)</b></td><td>${rate} bpm</td><td><b>PEEP / FiO₂</b></td><td>${peep} cmH₂O / ${fio2}%</td></tr>`;
+    calcRows = `
+      <tr><td><b>Minute Volume (VE = VT × f)</b></td><td>${ve} L/min</td></tr>
+      <tr><td><b>Peak Inspiratory Pressure (PIP)</b></td><td>${pip} cmH₂O</td></tr>
+      <tr><td><b>Delivered Tidal Volume</b></td><td>${vt} mL</td></tr>`;
+  } else if (expId === 'exp2') {
+    const stateLabel = document.getElementById('t_state').selectedOptions[0].text;
+    const gain = document.getElementById('t_gain').value;
+    const hr = document.getElementById('t_hr').textContent;
+    const sys = document.getElementById('t_sys').textContent;
+    const dic = document.getElementById('t_dic').textContent;
+    const per = document.getElementById('t_per').textContent;
+    paramRows = `
+      <tr><td><b>Subject Physiological State</b></td><td>${stateLabel}</td><td><b>Amplifier Gain</b></td><td>${gain}×</td></tr>`;
+    calcRows = `
+      <tr><td><b>Measured Heart Rate</b></td><td>${hr} bpm (Cycle Period: ${per} s)</td></tr>
+      <tr><td><b>Systolic Peak Amplitude</b></td><td>${sys} V</td></tr>
+      <tr><td><b>Dicrotic Notch Amplitude</b></td><td>${dic} V</td></tr>`;
+  } else if (expId === 'exp3') {
+    const energy = document.getElementById('d_energy').value;
+    const postHr = document.getElementById('d_hr').textContent;
+    const syncMode = document.getElementById('d_sync').textContent;
+    paramRows = `
+      <tr><td><b>Initial Arrhythmia</b></td><td>${d_preRhythm}</td><td><b>Thoracic Impedance</b></td><td>50 Ω</td></tr>
+      <tr><td><b>Selected Energy</b></td><td>${energy} Joules</td><td><b>Defibrillation Mode</b></td><td>${syncMode}</td></tr>`;
+    calcRows = `
+      <tr><td><b>Delivered Energy</b></td><td>${d_lastEnergy} J</td></tr>
+      <tr><td><b>Post-Shock Rhythm Status</b></td><td>${d_rhythmState === 'normal' ? 'Normal Sinus Rhythm Restored' : 'Arrhythmia Persists'}</td></tr>
+      <tr><td><b>Post-Shock Heart Rate</b></td><td>${postHr} bpm</td></tr>`;
+  } else if (expId === 'exp4') {
+    const caseLabel = document.getElementById('n_case').selectedOptions[0].text;
+    const dist = document.getElementById('n_dist').value;
+    const curr = document.getElementById('n_curr').value;
+    paramRows = `
+      <tr><td><b>Nerve & Recording Muscle</b></td><td>Median Nerve (Motor) · APB</td><td><b>Subject Profile</b></td><td>${caseLabel}</td></tr>
+      <tr><td><b>Wrist–Elbow Distance</b></td><td>${dist} mm</td><td><b>Stimulus Intensity</b></td><td>${curr} mA</td></tr>`;
+    calcRows = `
+      <tr><td><b>Distal Latency (S1 – Wrist)</b></td><td>${st.lat1} ms</td></tr>
+      <tr><td><b>Proximal Latency (S2 – Elbow)</b></td><td>${st.lat2} ms (Δt = ${(st.lat2 - st.lat1).toFixed(2)} ms)</td></tr>
+      <tr><td><b>CMAP Amplitude</b></td><td>${st.amp} mV</td></tr>
+      <tr><td><b>Motor Nerve Conduction Velocity (CV = d / Δt)</b></td><td><b>${st.cv} m/s</b> (Normal Ref: 50–70 m/s)</td></tr>`;
+  } else if (expId === 'exp5') {
+    const intrLabel = document.getElementById('p_rhythm').selectedOptions[0].text;
+    const modeLabel = document.getElementById('p_mode').selectedOptions[0].text;
+    const rate = document.getElementById('p_rate').value;
+    const amp = document.getElementById('p_amp').value;
+    const pw = document.getElementById('p_pw').value;
+    const effHr = document.getElementById('p_effHr').textContent;
+    const esc = document.getElementById('p_esc').textContent;
+    const cap = document.getElementById('p_cap').textContent;
+    paramRows = `
+      <tr><td><b>Intrinsic Patient Rhythm</b></td><td>${intrLabel}</td><td><b>Pacemaker Mode</b></td><td>${modeLabel}</td></tr>
+      <tr><td><b>Paced Rate / Escape Rate</b></td><td>${rate} ppm</td><td><b>Output Pulse Settings</b></td><td>${amp} V, ${pw} ms width</td></tr>`;
+    calcRows = `
+      <tr><td><b>Escape Interval (60000 / Rate)</b></td><td>${esc} ms (Refractory Period: 250 ms)</td></tr>
+      <tr><td><b>Effective Paced Heart Rate</b></td><td>${effHr} bpm</td></tr>
+      <tr><td><b>Myocardial Capture Status</b></td><td>${cap}</td></tr>`;
+  }
+
+  // Weighted Rubric Calculations (Matching SRM Reference Weights)
+  const rawAttendance = 100;
+  const rawPrelab = st.preScore !== null ? st.preScore : 0;
+  const rawProcedure = st.procPct;
+  const rawObservation = st.simRun ? 100 : 0;
+  const rawCalculation = st.simRun ? 100 : 0;
+  const rawViva = obsText.length >= 10 ? 100 : (obsText.length > 0 ? 70 : 50);
+  const rawPosttest = st.postScore !== null ? st.postScore : 0;
+
+  const wAttendance = +(rawAttendance * 0.10).toFixed(1);
+  const wPrelab = +(rawPrelab * 0.10).toFixed(1);
+  const wProcedure = +(rawProcedure * 0.20).toFixed(1);
+  const wObservation = +(rawObservation * 0.20).toFixed(1);
+  const wCalculation = +(rawCalculation * 0.15).toFixed(1);
+  const wViva = +(rawViva * 0.10).toFixed(1);
+  const wPosttest = +(rawPosttest * 0.15).toFixed(1);
+
+  const totalAttainment = Math.round(wAttendance + wPrelab + wProcedure + wObservation + wCalculation + wViva + wPosttest);
+  const grade = getLetterGrade(totalAttainment);
+
+  document.getElementById('reportContent').innerHTML = `
+    <div class="rep-header">
+      <h1>SRM Institute of Science and Technology</h1>
+      <div class="dept">Department of Biomedical Engineering – Kattankulathur 603203</div>
+      <div class="course">21BMC402J - BIOMEDICAL EQUIPMENTS FOR CLINICAL APPLICATIONS</div>
+      <div class="prog">Programme: B.Tech. Biomedical Engineering (IV Year) - Semester VII</div>
+      <div class="dev">Developed by: Dr. Lakshmi Prabha P, Assistant Professor</div>
+    </div>
+
+    <div class="rep-exp-title">Experiment ${meta.num}: ${meta.title}</div>
+    <div class="rep-meta"><b>Aim:</b> ${meta.aim}</div>
+    <div class="rep-meta"><b>Date & Time:</b> ${nowStr}</div>
+
+    <div class="rep-bar">Student Details</div>
+    <table class="rep-table">
+      <tr><td style="width:22%"><b>Student Name</b></td><td style="width:33%">${sName}</td><td style="width:22%"><b>Register Number</b></td><td>${sReg}</td></tr>
+    </table>
+
+    <div class="rep-bar">Patient / Signal Parameters</div>
+    <table class="rep-table">${paramRows}</table>
+
+    <div class="rep-bar">Measurements & Calculations</div>
+    <table class="rep-table">${calcRows}</table>
+
+    <div class="rep-bar">Student Observations</div>
+    <div class="rep-obs-box">${obsText || 'Simulation executed and telemetry waveforms verified.'}</div>
+
+    <div class="rep-bar" style="background:#0f172a;">Assessment Rubric (Weighted)</div>
+    <table class="rep-table">
+      <thead>
+        <tr><th>Component</th><th>Weight %</th><th>Raw Score</th><th>Weighted</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Attendance</td><td>10%</td><td>${rawAttendance}</td><td>${wAttendance.toFixed(1)}</td></tr>
+        <tr><td>Pre-Lab Quiz</td><td>10%</td><td>${rawPrelab}</td><td>${wPrelab.toFixed(1)}</td></tr>
+        <tr><td>Procedure</td><td>20%</td><td>${rawProcedure}</td><td>${wProcedure.toFixed(1)}</td></tr>
+        <tr><td>Observation</td><td>20%</td><td>${rawObservation}</td><td>${wObservation.toFixed(1)}</td></tr>
+        <tr><td>Calculation</td><td>15%</td><td>${rawCalculation}</td><td>${wCalculation.toFixed(1)}</td></tr>
+        <tr><td>Viva / Inference</td><td>10%</td><td>${rawViva}</td><td>${wViva.toFixed(1)}</td></tr>
+        <tr><td>Post-Test</td><td>15%</td><td>${rawPosttest}</td><td>${wPosttest.toFixed(1)}</td></tr>
+      </tbody>
+    </table>
+
+    <div class="rep-bar">Overall Result</div>
+    <table class="rep-table">
+      <tr><td style="width:30%"><b>Pre-Lab Quiz</b></td><td>${st.preScore !== null ? st.preScore + '%' : 'Not Submitted (0%)'}</td></tr>
+      <tr><td><b>Post-Test</b></td><td>${st.postScore !== null ? st.postScore + '%' : 'Not Submitted (0%)'}</td></tr>
+      <tr><td><b>Overall Attainment</b></td><td><b>${totalAttainment}%</b></td></tr>
+      <tr><td><b>Grade</b></td><td><b>${grade}</b></td></tr>
+      <tr><td><b>Result</b></td><td>${meta.resultText}</td></tr>
+    </table>
+  `;
+
+  document.getElementById('reportModal').classList.add('open');
+}
+
+function closeReport() {
+  document.getElementById('reportModal').classList.remove('open');
+}
+
+// Initialize everything
+initQuizzes();
+updateVentMetrics();
+updateTonoMetrics();
+updateDefibUI();
+updatePacerMetrics();
+mainLoop();
+</script>
+</body>
+</html>
